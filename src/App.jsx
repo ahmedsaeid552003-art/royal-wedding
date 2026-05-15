@@ -38,7 +38,7 @@ export default function RoyalWeddingInvitation() {
     return () => clearInterval(timer);
   }, [engagementDate, weddingDate]);
 
-  const whatsappNumber = '00201021217002';
+  const whatsappNumber = '201021217002';
   const whatsappMessage = encodeURIComponent('السلام عليكم، أؤكد حضوري لكتب الكتاب والفرح.');
 
   const handleWhatsappRsvp = () => {
