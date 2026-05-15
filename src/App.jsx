@@ -38,7 +38,7 @@ export default function RoyalWeddingInvitation() {
     return () => clearInterval(timer);
   }, [engagementDate, weddingDate]);
 
-  const whatsappNumber = '01021217002';
+  const whatsappNumber = '00201021217002';
   const whatsappMessage = encodeURIComponent('السلام عليكم، أؤكد حضوري لكتب الكتاب والفرح.');
 
   const handleWhatsappRsvp = () => {
@@ -74,7 +74,7 @@ export default function RoyalWeddingInvitation() {
 
         <section className="cards-grid">
           <article className="event-card">
-            <div className="event-label">كتابة الكتاب</div>
+            <div className="event-label">كتب كتاب</div>
             <div className="event-date">الجمعة 29 / 05 / 2026</div>
             <div className="event-place">المسجد العمري</div>
             <div className="countdown-row">
