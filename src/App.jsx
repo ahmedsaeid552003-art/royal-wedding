@@ -1,35 +1,33 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useEffect, useMemo, useState } from 'react';
+import './App.css';
+
+function formatTime(value) {
+  return String(value).padStart(2, '0');
+}
+
+function getTimeLeft(targetDate) {
+  const difference = targetDate.getTime() - Date.now();
+
+  if (difference <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / (1000 * 60)) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+}
 
 export default function RoyalWeddingInvitation() {
-  const engagementDate = new Date('2026-05-29T20:00:00');
-  const weddingDate = new Date('2026-07-22T20:00:00');
+  const engagementDate = useMemo(() => new Date('2026-05-29T20:00:00'), []);
+  const weddingDate = useMemo(() => new Date('2026-07-22T20:00:00'), []);
 
-  const getTimeLeft = (targetDate) => {
-    const difference = targetDate.getTime() - new Date().getTime();
-
-    if (difference <= 0) {
-      return {
-        days: 0,
-        hours: 0,
-        minutes: 0,
-        seconds: 0,
-      };
-    }
-
-    return {
-      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((difference / (1000 * 60)) % 60),
-      seconds: Math.floor((difference / 1000) % 60),
-    };
-  };
-
-  const [engagementCountdown, setEngagementCountdown] = useState(
-    getTimeLeft(engagementDate)
-  );
-  const [weddingCountdown, setWeddingCountdown] = useState(
-    getTimeLeft(weddingDate)
-  );
+  const [engagementCountdown, setEngagementCountdown] = useState(getTimeLeft(engagementDate));
+  const [weddingCountdown, setWeddingCountdown] = useState(getTimeLeft(weddingDate));
+  const [wishText, setWishText] = useState('');
+  const [wishSent, setWishSent] = useState('');
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -38,86 +36,93 @@ export default function RoyalWeddingInvitation() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [engagementDate, weddingDate]);
+
+  const whatsappNumber = '01021217002';
+  const whatsappMessage = encodeURIComponent('السلام عليكم، أؤكد حضوري لكتب الكتاب والفرح.');
+
+  const handleWhatsappRsvp = () => {
+    window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+  };
+
+  const handleSendWish = () => {
+    if (!wishText.trim()) return;
+    setWishSent(wishText.trim());
+    setWishText('');
+  };
 
   const CountdownCard = ({ label, value }) => (
-    <div className="bg-white/10 backdrop-blur-xl border border-yellow-400/20 rounded-3xl p-5 min-w-[90px] shadow-2xl">
-      <div className="text-3xl font-bold text-yellow-300">{value}</div>
-      <div className="text-sm text-white/70 mt-2">{label}</div>
+    <div className="countdown-item">
+      <div className="countdown-number">{formatTime(value)}</div>
+      <div className="countdown-label">{label}</div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden relative font-sans">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.15),transparent_40%)]"></div>
+    <div dir="rtl" className="page-container">
+      <div className="background-layer" />
+      <div className="arch-overlay">
+        <div className="arch arch-left" />
+        <div className="arch arch-right" />
+      </div>
 
-      <div className="absolute top-0 left-0 w-full h-full opacity-20 bg-[url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center"></div>
-
-      <div className="relative z-10 px-6 py-14 max-w-5xl mx-auto text-center">
-        <div className="animate-pulse text-yellow-300 tracking-[10px] uppercase text-sm mb-6">
-          Royal Wedding Invitation
-        </div>
-
-        <h1 className="text-6xl md:text-8xl font-black mb-4 bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-100 bg-clip-text text-transparent">
-          محمد & آيه
-        </h1>
-
-        <div className="w-40 h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-8"></div>
-
-        <p className="text-xl md:text-2xl leading-loose text-white/90 max-w-3xl mx-auto mb-14">
-          بكل الحب والسعادة نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر،
-          لنحتفل سويًا ببداية حكاية جديدة مليئة بالمودة والفرح.
+      <main className="content">
+        <h1 className="hero-title">محمد & آية</h1>
+        <p className="hero-description">
+          بكل الحب والسعادة نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر تحت قباب وعرشان تحاكي قصص الأحلام.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-10 mb-16">
-          <div className="bg-white/5 backdrop-blur-2xl border border-yellow-500/20 rounded-[32px] p-8 shadow-[0_0_50px_rgba(255,215,0,0.1)]">
-            <div className="text-yellow-300 text-3xl mb-4">✨ كتب الكتاب ✨</div>
-            <div className="text-2xl font-bold mb-2">29 / 5 / 2026</div>
-            <div className="text-white/70 mb-8">المسجد العمري (البحري)</div>
-
-            <div className="flex justify-center gap-4 flex-wrap">
-              <CountdownCard label="يوم" value={engagementCountdown.days} />
-              <CountdownCard label="ساعة" value={engagementCountdown.hours} />
-              <CountdownCard label="دقيقة" value={engagementCountdown.minutes} />
-              <CountdownCard label="ثانية" value={engagementCountdown.seconds} />
+        <section className="cards-grid">
+          <article className="event-card">
+            <div className="event-label">كتابة الكتاب</div>
+            <div className="event-date">الجمعة 29 / 05 / 2026</div>
+            <div className="event-place">المسجد العمري</div>
+            <div className="countdown-row">
+              <CountdownCard label="أيام" value={engagementCountdown.days} />
+              <CountdownCard label="ساعات" value={engagementCountdown.hours} />
+              <CountdownCard label="دقائق" value={engagementCountdown.minutes} />
+              <CountdownCard label="ثواني" value={engagementCountdown.seconds} />
             </div>
-          </div>
+          </article>
 
-          <div className="bg-white/5 backdrop-blur-2xl border border-yellow-500/20 rounded-[32px] p-8 shadow-[0_0_50px_rgba(255,215,0,0.1)]">
-            <div className="text-yellow-300 text-3xl mb-4">👑 حفل الزفاف 👑</div>
-            <div className="text-2xl font-bold mb-2">22 / 7 / 2026</div>
-            <div className="text-white/70 mb-8">قاعة الأندلس - الدور الأول</div>
-
-            <div className="flex justify-center gap-4 flex-wrap">
-              <CountdownCard label="يوم" value={weddingCountdown.days} />
-              <CountdownCard label="ساعة" value={weddingCountdown.hours} />
-              <CountdownCard label="دقيقة" value={weddingCountdown.minutes} />
-              <CountdownCard label="ثانية" value={weddingCountdown.seconds} />
+          <article className="event-card">
+            <div className="event-label">حفل الزفاف</div>
+            <div className="event-date">الأربعاء 22 / 07 / 2026</div>
+            <div className="event-place">قاعة الأندلس - الدور الأول</div>
+            <div className="countdown-row">
+              <CountdownCard label="أيام" value={weddingCountdown.days} />
+              <CountdownCard label="ساعات" value={weddingCountdown.hours} />
+              <CountdownCard label="دقائق" value={weddingCountdown.minutes} />
+              <CountdownCard label="ثواني" value={weddingCountdown.seconds} />
             </div>
+          </article>
+        </section>
+
+        <section className="hero-actions">
+          <button type="button" className="action-primary" onClick={handleWhatsappRsvp}>
+            سأحضر
+          </button>
+        </section>
+
+        <section className="message-card">
+          <p>أرسل أمنية جميلة للعروسين</p>
+          <textarea
+            className="wish-input"
+            value={wishText}
+            onChange={(event) => setWishText(event.target.value)}
+            placeholder="اكتب هنا تمنياتك للعرسان"
+          />
+          <button type="button" className="action-primary" onClick={handleSendWish}>
+            أرسل التهنئة
+          </button>
+          <div className="wish-detail">
+            {wishSent ? `تم الإرسال! رسالتك: ${wishSent}` : 'لا توجد رسالة بعد شارك أمنياتك.'}
           </div>
-        </div>
+        </section>
 
-        <div className="bg-gradient-to-r from-yellow-500/10 via-white/5 to-yellow-500/10 border border-yellow-400/20 rounded-[40px] p-10 backdrop-blur-xl mb-12">
-          <div className="text-3xl md:text-4xl font-bold text-yellow-200 mb-6 leading-relaxed">
-            “وجودكم بيننا يزيد فرحتنا جمالًا ويجعل ليلتنا أكثر بهجة”
-          </div>
-
-          <div className="text-white/70 text-lg leading-loose">
-            نتطلع لرؤيتكم ومشاركتكم أجمل الذكريات في ليلة لا تُنسى ✨
-          </div>
-        </div>
-
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="px-10 py-4 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-200 text-black font-bold text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(255,215,0,0.5)]"
-        >
-          Save The Date
-        </button>
-
-        <div className="mt-16 text-white/40 text-sm tracking-widest">
-          MADE WITH LOVE FOR MOHAMED & AYA
-        </div>
-      </div>
+        <div className="footer-text">نتمنى لكم ليلة مليئة بالأمل والفرح.</div>
+        <div className="copyright-note">© البشمهندس أحمد السعيد</div>
+      </main>
     </div>
   );
 }
