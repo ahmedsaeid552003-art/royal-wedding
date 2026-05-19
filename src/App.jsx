@@ -20,6 +20,29 @@ function getTimeLeft(targetDate) {
   };
 }
 
+function CountdownBlock({ values }) {
+  return (
+    <div className="countdown-grid">
+      <div className="countdown-card gold-card">
+        <span>أيام</span>
+        <strong>{formatTime(values.days)}</strong>
+      </div>
+      <div className="countdown-card">
+        <span>ساعة</span>
+        <strong>{formatTime(values.hours)}</strong>
+      </div>
+      <div className="countdown-card">
+        <span>دقيقة</span>
+        <strong>{formatTime(values.minutes)}</strong>
+      </div>
+      <div className="countdown-card countdown-large">
+        <span>ثانية</span>
+        <strong>{formatTime(values.seconds)}</strong>
+      </div>
+    </div>
+  );
+}
+
 export default function RoyalWeddingInvitation() {
   const engagementDate = useMemo(() => new Date('2026-05-29T20:00:00'), []);
   const weddingDate = useMemo(() => new Date('2026-07-22T20:00:00'), []);
@@ -51,77 +74,69 @@ export default function RoyalWeddingInvitation() {
     setWishText('');
   };
 
-  const CountdownCard = ({ label, value }) => (
-    <div className="countdown-item">
-      <div className="countdown-number">{formatTime(value)}</div>
-      <div className="countdown-label">{label}</div>
-    </div>
-  );
-
   return (
     <div dir="rtl" className="page-container">
       <div className="background-layer" />
-      <div className="arch-overlay">
-        <div className="arch arch-left" />
-        <div className="arch arch-right" />
-      </div>
+      <div className="light-ring" />
+      <div className="sparkle-top" />
 
       <main className="content">
-        <h1 className="hero-title">محمد & آية</h1>
-        <p className="hero-description">
-          بكل الحب والسعادة نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر تحت قباب وعرشان تحاكي قصص الأحلام.
-        </p>
+        <div className="headline-bar">Royal Wedding Invitation</div>
+
+        <section className="hero-panel">
+          <p className="hero-caption">بكل الحب والسعادة نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر</p>
+          <h1 className="hero-title">محمد & آية</h1>
+        </section>
 
         <section className="cards-grid">
           <article className="event-card">
-            <div className="event-label">كتب كتاب</div>
-            <div className="event-date">الجمعة 29 / 05 / 2026</div>
-            <div className="event-place">المسجد العمري</div>
-            <div className="countdown-row">
-              <CountdownCard label="أيام" value={engagementCountdown.days} />
-              <CountdownCard label="ساعات" value={engagementCountdown.hours} />
-              <CountdownCard label="دقائق" value={engagementCountdown.minutes} />
-              <CountdownCard label="ثواني" value={engagementCountdown.seconds} />
+            <div className="event-top">
+              <span className="event-tag">✨ كتب الكتاب ✨</span>
+              <div className="event-meta">المسجد العمري</div>
             </div>
+            <div className="event-date">29 / 5 / 2026</div>
+            <CountdownBlock values={engagementCountdown} />
           </article>
 
           <article className="event-card">
-            <div className="event-label">حفل الزفاف</div>
-            <div className="event-date">الأربعاء 22 / 07 / 2026</div>
-            <div className="event-place">قاعة الأندلس - الدور الأول</div>
-            <div className="countdown-row">
-              <CountdownCard label="أيام" value={weddingCountdown.days} />
-              <CountdownCard label="ساعات" value={weddingCountdown.hours} />
-              <CountdownCard label="دقائق" value={weddingCountdown.minutes} />
-              <CountdownCard label="ثواني" value={weddingCountdown.seconds} />
+            <div className="event-top">
+              <span className="event-tag">✨ حفل الزفاف ✨</span>
+              <div className="event-meta">قاعة الأندلس - الدور الأول</div>
             </div>
+            <div className="event-date">22 / 7 / 2026</div>
+            <CountdownBlock values={weddingCountdown} />
           </article>
         </section>
 
-        <section className="hero-actions">
+        <section className="actions-panel">
+          <p className="actions-text">نتطلع لرؤيتكم ومشاركتكم أجمل الذكريات في ليلة لا تُنسى ✨</p>
           <button type="button" className="action-primary" onClick={handleWhatsappRsvp}>
             سأحضر
           </button>
         </section>
 
-        <section className="message-card">
-          <p>أرسل أمنية جميلة للعروسين</p>
-          <textarea
-            className="wish-input"
-            value={wishText}
-            onChange={(event) => setWishText(event.target.value)}
-            placeholder="اكتب هنا تمنياتك للعرسان"
-          />
-          <button type="button" className="action-primary" onClick={handleSendWish}>
-            أرسل التهنئة
-          </button>
-          <div className="wish-detail">
-            {wishSent ? `تم الإرسال! رسالتك: ${wishSent}` : 'لا توجد رسالة بعد شارك أمنياتك.'}
+        <section className="wish-panel">
+          <div className="wish-card">
+            <p>أرسل أمنية جميلة للعروسين</p>
+            <textarea
+              className="wish-input"
+              value={wishText}
+              onChange={(event) => setWishText(event.target.value)}
+              placeholder="اكتب هنا تمنياتك للعرسان"
+            />
+            <button type="button" className="action-secondary" onClick={handleSendWish}>
+              أرسل التهنئة
+            </button>
+            <p className="wish-status">
+              {wishSent ? `تم الإرسال! رسالتك: ${wishSent}` : 'لا توجد رسالة بعد، شارك أمنياتك معنا.'}
+            </p>
           </div>
         </section>
 
-        <div className="footer-text">نتمنى لكم ليلة مليئة بالأمل والفرح.</div>
-        <div className="copyright-note">© البشمهندس أحمد السعيد</div>
+        <section className="footer-panel">
+          <p className="footer-quote">"وجودكم بيننا يزيد فرحتنا جمالًا، ليلتنا أكثر بهجة."</p>
+          <p className="footer-note">Made by Engineer Ahmed El-Saeed</p>
+        </section>
       </main>
     </div>
   );
